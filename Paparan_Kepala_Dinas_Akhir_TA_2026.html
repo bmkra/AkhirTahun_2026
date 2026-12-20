@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paparan Kepala Dinas — Penyelesaian Kegiatan Konstruksi Akhir TA 2026</title>
+<style>
+:root{--navy:#12263A;--ink:#1B2631;--paper:#FAF8F2;--amber:#E8A317;--amberd:#B77A00;--teal:#1F6F78;--red:#B3362B;--green:#2E7D4F;--muted:#5B6773;--line:#DAD5C7;--soft:#F1EDE0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b1622;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+#app{display:flex;flex-direction:column;height:100%}
+#bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0b1622;color:#cfd8e3;font-size:13px;flex:none}
+#bar .t{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#bar button{background:#1b3148;border:1px solid #2c4763;color:#e6edf5;border-radius:6px;padding:5px 11px;cursor:pointer;font-size:13px}
+#bar button:hover{background:#244362}
+#bar button.on{background:var(--amber);border-color:var(--amber);color:#1b1400;font-weight:600}
+#bar .cnt{background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:4px}
+#main{flex:1;display:flex;min-height:0}
+#stagewrap{flex:1;position:relative;min-width:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--paper);transform-origin:center center;box-shadow:0 10px 40px rgba(0,0,0,.5);overflow:hidden;display:flex;flex-direction:column}
+#nav{flex:none;display:flex;gap:6px;justify-content:center;padding:6px;background:#0b1622}
+#nav i{width:7px;height:7px;border-radius:50%;background:#2c4763;cursor:pointer;display:block}
+#nav i.a{background:var(--amber);transform:scale(1.4)}
+/* slide */
+.hd{padding:34px 64px 14px;border-bottom:3px dashed var(--amber);margin:0 0 0 0;flex:none;position:relative}
+.hd:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--navy)}
+.eyebrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amberd);font-weight:700;margin-bottom:6px}
+.hd h2{font-size:33px;line-height:1.15;color:var(--navy);font-weight:800}
+.bd{flex:1;padding:20px 64px 36px;font-size:20px;line-height:1.38;overflow:auto;min-height:0}
+.ft{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;justify-content:space-between;padding:0 64px;font-size:12px;color:var(--muted);align-items:center;background:linear-gradient(transparent,var(--paper) 40%)}
+.cols{display:grid;gap:22px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c13{grid-template-columns:1fr 1.6fr}.c31{grid-template-columns:1.5fr 1fr}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.card h3{font-size:19px;color:var(--navy);margin-bottom:8px;font-weight:700}
+.card.soft{background:var(--soft)}
+.lbl{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:8px}
+ul.l{list-style:none}ul.l li{position:relative;padding-left:20px;margin:6px 0}
+ul.l li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--amber);border-radius:2px}
+ol.q{list-style:none;counter-reset:q}ol.q li{counter-increment:q;position:relative;padding:10px 14px 10px 54px;margin:8px 0;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:6px}
+ol.q li:before{content:counter(q);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.ask{border-left:6px solid var(--navy);background:#fff;padding:6px 16px 10px;border-radius:6px;border:1px solid var(--line);border-left-width:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:12px;color:#fff;background:var(--navy);vertical-align:middle}
+.note{font-size:16px;color:var(--muted);font-style:italic;margin-top:10px}
+.hl{background:#FFF3D1;border:1px solid #F0D58A;border-radius:8px;padding:10px 16px;font-size:18px}
+table.t{width:100%;border-collapse:collapse;font-size:17px;background:#fff}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+table.t td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.t td:first-child{font-weight:600}
+.num{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.step{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 16px}
+.step>div>b{display:block;color:var(--navy)}.step small b{color:var(--navy)}
+.step small{font-size:16px;color:var(--muted)}
+.steps{display:grid;gap:8px}
+.k1{background:#2E7D4F}.k2{background:#1F6F78}.k3{background:#B77A00}.k4{background:#C45A1A}.k5{background:#B3362B}.k6{background:#6E1D18}
+.big{font-size:54px;font-weight:800;color:var(--navy);line-height:1}
+.cd{text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.cd small{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+/* cover */
+.cover{background:var(--navy);color:#fff;justify-content:center;padding:0 90px;position:relative}
+.cover:before{content:"";position:absolute;left:0;right:0;bottom:90px;border-top:6px dashed var(--amber)}
+.cover .k{font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.cover h1{font-size:50px;line-height:1.12;margin:18px 0 22px;font-weight:800;max-width:1040px}
+.cover p{font-size:22px;color:#cfd8e3;max-width:980px;line-height:1.4}
+.cover .to{margin-top:34px;font-size:20px;color:#fff}
+.cover .to span{color:var(--amber)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:19px;border-top:5px dashed var(--amber)}
+.tl .p{position:relative;padding-top:44px}
+.tl .p:before{content:"";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--navy);border:4px solid var(--paper)}
+.tl .p.r:before{background:var(--red)}
+.tl .d{font-weight:800;color:var(--navy);font-size:22px}
+.tl .x{font-size:16px;line-height:1.35;margin-top:4px}
+/* inputs */
+.inv{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.inv th{background:var(--navy);color:#fff;padding:7px 6px;text-align:left;font-weight:600;position:sticky;top:0;z-index:1}
+.inv td{border:1px solid var(--line);padding:0}
+.inv input,.inv select{width:100%;border:0;padding:7px 6px;background:transparent;font-size:15px;outline:none}
+.inv input:focus,.inv select:focus{background:#FFF8E1}
+.inv td.n{text-align:center;color:var(--muted);width:34px}
+.inv button{border:0;background:none;color:var(--red);cursor:pointer;font-size:18px;padding:0 8px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:15px;font-weight:600}
+.btn.g{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.a{background:var(--amber);color:#1b1400}
+.btn.r{background:#fff;color:var(--red);border:1px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:3px 12px 3px 4px;font-size:14px}
+.chip b{display:flex;width:24px;height:24px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-size:13px}
+.dec{display:grid;grid-template-columns:44px 1fr 170px 60px;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0;font-size:17px}
+.dec select{border:1px solid var(--line);border-radius:6px;padding:5px;font-size:15px;background:#fff}
+.dec .b{background:var(--soft);border-radius:10px;text-align:center;font-size:13px;padding:3px 0;color:var(--muted)}
+.st-ok{border-left:6px solid var(--green)}.st-kj{border-left:6px solid var(--amber)}.st-tn{border-left:6px solid var(--red)}.st-in{border-left:6px solid var(--teal)}.st-ar{border-left:6px solid var(--navy)}
+.rn{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:6px 0;font-size:16px}
+.rn .m{font-size:13px;color:var(--muted);margin-bottom:2px}
+.rs{font-weight:700;color:var(--navy);margin-top:12px;font-size:17px}
+/* notes panel */
+#notes{width:0;overflow:hidden;background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;transition:width .2s;flex:none}
+#notes.open{width:370px}
+#notes .in{width:370px;display:flex;flex-direction:column;height:100%}
+#notes h4{padding:12px 14px;background:var(--navy);color:#fff;font-size:15px}
+#notes h4 small{display:block;color:#aebdce;font-weight:400;margin-top:2px;font-size:12px}
+#nf{padding:10px 14px;border-bottom:1px solid var(--line);display:grid;gap:7px}
+#nf .r{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#nf select,#nf input,#nf textarea{width:100%;border:1px solid #c9c4b3;border-radius:6px;padding:6px 8px;font-size:14px;background:#fff}
+#nf textarea{min-height:92px;resize:vertical}
+#nl{flex:1;overflow:auto;padding:8px 14px}
+.ni{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:14px;background:#fff}
+.ni .m{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;margin-bottom:3px}
+.ni .m button{border:0;background:none;color:var(--red);cursor:pointer;font-size:12px}
+.ni .pj{font-size:12px;color:var(--teal);margin-top:3px}
+#toc{position:absolute;inset:44px 14px auto auto;width:430px;max-height:80vh;overflow:auto;background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:20;display:none;padding:6px}
+#toc.open{display:block}
+#toc div{padding:7px 10px;font-size:14px;cursor:pointer;border-radius:5px;display:flex;gap:8px}
+#toc div:hover{background:var(--soft)}#toc div b{color:var(--amberd);min-width:24px}
+@media(max-width:900px){#notes.open{position:absolute;right:0;top:44px;bottom:0;z-index:15;box-shadow:-6px 0 20px rgba(0,0,0,.4)}}
+#printdoc{display:none}
+@media print{html,body{overflow:visible;background:#fff;height:auto}#app{display:none}#printdoc{display:block;padding:20px;font-size:12pt;color:#000}#printdoc table{border-collapse:collapse;width:100%}#printdoc td,#printdoc th{border:1px solid #888;padding:4px 6px;font-size:10pt;text-align:left}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <div class="t">Paparan Kepala Dinas · Penyelesaian Kegiatan Konstruksi Akhir TA 2026</div>
+    <span id="pg"></span>
+    <button id="bToc" title="Daftar slide (G)">Daftar</button>
+    <button id="bNotes" title="Catatan arahan (N)">Catatan <span class="cnt" id="cnt">0</span></button>
+    <button id="bFull" title="Layar penuh (F)">Layar penuh</button>
+  </div>
+  <div id="main">
+    <div id="stagewrap"><div id="stage"></div><div id="toc"></div></div>
+    <aside id="notes"><div class="in">
+      <h4>Catatan arahan <small id="nsl"></small></h4>
+      <div id="nf">
+        <div class="r">
+          <select id="nSrc"><option>Inspektur Daerah</option><option>Kepala BKD</option><option>Peserta lain</option></select>
+          <select id="nTipe"><option value="ar">Arahan</option><option value="ok">Disepakati</option><option value="kj">Perlu kajian</option><option value="tn">Tidak dapat</option><option value="in">Informasi</option></select>
+        </div>
+        <textarea id="nTxt" placeholder="Tulis arahan / petunjuk / pertimbangan pada slide ini…"></textarea>
+        <input id="nPj" placeholder="Tindak lanjut / penanggung jawab (opsional)">
+        <button class="btn a" id="nAdd">Simpan catatan</button>
+      </div>
+      <div id="nl"></div>
+    </div></aside>
+  </div>
+  <div id="nav"></div>
+</div>
+<div id="printdoc"></div>
+
+<script>
+(function(){
+var KEY='paparan_akhir_ta_2026_v1';
+var DB={notes:[],inv:[],dec:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){DB.notes=p.notes||[];DB.inv=p.inv||[];DB.dec=p.dec||{};}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+var KLAS=['Selesai 100%, administrasi lengkap','Selesai 100%, administrasi belum lengkap','Selesai fisik, hasil lab belum terbit','Belum selesai 28 Des, selesai ≤ 31 Des','Diperkirakan melampaui TA 2026','Berpotensi tidak selesai (penanganan khusus)'];
+var TIPE={ar:'Arahan',ok:'Disepakati',kj:'Perlu kajian',tn:'Tidak dapat',in:'Informasi'};
+var KEP=[
+ 'Penegasan perlakuan pekerjaan selesai secara fisik tetapi administrasi belum lengkap.',
+ 'Penegasan mekanisme perpanjangan waktu dan pemberian kesempatan penyelesaian pekerjaan.',
+ 'Penegasan mekanisme pembayaran pekerjaan selesai tetapi hasil pengujian laboratorium belum keluar.',
+ 'Penegasan mekanisme pembayaran prestasi pekerjaan yang belum mencapai 100%.',
+ 'Penegasan mekanisme pembayaran pekerjaan selesai 100% tetapi belum terbayarkan pada TA 2026.',
+ 'Penegasan penanganan pekerjaan yang melampaui TA 2026, termasuk denda dan pencatatan kewajiban.',
+ 'Penegasan mekanisme penganggaran dan pembayaran pada TA 2027.',
+ 'Kesepakatan penyempurnaan dan penerbitan Surat Edaran Kepala Dinas PUPR sebagai pedoman pengendalian penyelesaian pekerjaan konstruksi.'
+];
+var DECST=[['','Belum dibahas'],['ok','Disepakati'],['kj','Perlu kajian'],['tn','Ditunda / tidak dapat']];
+
+function H(sec,t){return '<div class="hd"><div class="eyebrow">'+sec+'</div><h2>'+t+'</h2></div>';}
+function Q(a){return '<ol class="q">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';}
+function L(a){return '<ul class="l">'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';}
+
+var S=[];
+function add(id,title,html,after,cls){S.push({id:id,title:title,html:html,after:after,cls:cls||''});}
+
+/* 1 */
+add('cover','Sampul',
+'<div class="cover" style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 90px;background:var(--navy);color:#fff;position:relative">'+
+'<div class="k">Paparan Kepala Dinas · Rapat Koordinasi dan Konsultasi</div>'+
+'<h1>Evaluasi dan Langkah Penyelesaian Permasalahan Kegiatan Konstruksi Menjelang Akhir Tahun Anggaran 2026</h1>'+
+'<p>Dinas Pekerjaan Umum dan Perumahan Rakyat Kabupaten Karanganyar — Bidang Bina Marga</p>'+
+'<div class="to">Kepada Yth.: <span>Inspektur Daerah</span> dan <span>Kepala Badan Keuangan Daerah</span> Kabupaten Karanganyar</div>'+
+'</div>');
+
+/* 2 */
+add('tujuan','Maksud, tujuan, dan susunan pembahasan',
+H('Pendahuluan','Maksud dan tujuan koordinasi')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Latar belakang</div>'+
+L(['Kontrak sejumlah paket konstruksi jalan Bidang Bina Marga berakhir <b>28 Desember 2026</b>.',
+'Kondisi paket <b>tidak seragam</b>: fisik selesai namun administrasi/uji mutu belum lengkap, belum selesai, atau berpotensi melampaui TA 2026.',
+'SE Sekda 900/488 sudah mengatur pokok pembayaran, namun implementasi teknisnya <b>masih memerlukan penegasan</b>.',
+'Agar tidak ada <b>perbedaan penafsiran antar-PPK</b> dalam mengambil keputusan.'])+
+'<div class="lbl" style="margin-top:18px">Peran yang kami mohonkan</div>'+
+L(['<b>Inspektorat Daerah</b> — aspek pengawasan, akuntabilitas, dan reviu.','<b>BKD</b> — aspek pengelolaan, penatausahaan, dan pertanggungjawaban keuangan daerah.'])+
+'</div><div><div class="lbl">Susunan pembahasan</div>'+
+'<div class="steps">'+
+['Dasar dan pedoman acuan','Empat kondisi utama dan hal yang perlu diarahkan','Permasalahan tambahan yang perlu diantisipasi','Alur penanganan, peran para pihak, dan rujukan regulasi','Usulan langkah dan butir keputusan rapat'].map(function(x,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div style="align-self:center">'+x+'</div></div>';}).join('')+
+'</div><div class="hl" style="margin-top:16px">Setiap slide dilengkapi panel <b>Catatan</b> untuk mencatat arahan dan petunjuk yang menjadi dasar penyempurnaan Surat Edaran Kepala Dinas.</div></div></div></div>');
+
+/* 3 */
+add('situasi','Gambaran situasi',
+H('Pendahuluan','Gambaran situasi: sisa waktu dan ragam kondisi paket')+
+'<div class="bd"><div class="cols c3" style="margin-bottom:18px">'+
+'<div class="cd"><div class="big" id="d28">–</div><small>hari menuju akhir kontrak<br><b>28 Des 2026</b> (BA pemeriksaan hasil pekerjaan)</small></div>'+
+'<div class="cd"><div class="big" id="d30">–</div><small>hari menuju batas SPM LS non-konstruksi<br><b>30 Des 2026, pukul 16.00 WIB</b></small></div>'+
+'<div class="cd"><div class="big" id="d31">–</div><small>hari menuju akhir TA dan kas daerah tutup<br><b>31 Des 2026, pukul 14.00 WIB</b></small></div></div>'+
+'<div class="lbl">Kondisi paket menjelang akhir kontrak</div>'+
+'<div class="cols c2"><div class="card"><h3>Yang sudah terlihat</h3>'+L(['Fisik selesai tetapi <b>administrasi belum lengkap</b>.','Fisik selesai namun <b>hasil uji laboratorium belum terbit</b>.','Belum selesai 28 Des, <b>diperkirakan selesai sebelum 31 Des</b>.'])+'</div>'+
+'<div class="card"><h3>Yang perlu diantisipasi</h3>'+L(['Pekerjaan <b>melampaui TA 2026</b> — perlu penanganan kontrak dan penganggaran 2027.','Pekerjaan <b>berpotensi tidak dapat diselesaikan</b> penyedia.','Pembayaran yang <b>tidak sempat diproses</b> pada TA 2026.'])+'</div></div>'+
+'<p class="note">Hitungan hari dihitung otomatis dari tanggal perangkat saat paparan dibuka.</p></div>',
+function(){function d(y,m,dd){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,m-1,dd)-t)/864e5);}
+[['d28',28],['d30',30],['d31',31]].forEach(function(a){var e=document.getElementById(a[0]);if(!e)return;var v=d(2026,12,a[1]);e.textContent=v>0?v:(v===0?'Hari ini':'Lewat');});});
+
+/* 4 */
+add('se-kalender','SE Sekda 900/488 — tanggal kritis',
+H('Dasar dan pedoman','SE Sekda No. 900/488 (3 Nov 2026): tanggal kritis akhir TA 2026')+
+'<div class="bd"><div class="tl">'+
+'<div class="p"><div class="d">18 Des</div><div class="x">SPM GU diterima BKD (Kabid Perbendaharaan dan Kas Daerah selaku Kuasa BUD).</div></div>'+
+'<div class="p r"><div class="d">28 Des</div><div class="x"><b>Batas BA pemeriksaan hasil pekerjaan konstruksi</b> — dasar capaian pembayaran. Juga batas SPM LS Belanja Non Gaji dan SPM GU/TU Nihil.</div></div>'+
+'<div class="p"><div class="d">30 Des</div><div class="x">SPM LS kegiatan non-konstruksi maksimal <b>pukul 16.00 WIB</b>. Pajak (deposit, SPT Masa, input) selesai.</div></div>'+
+'<div class="p r"><div class="d">31 Des</div><div class="x"><b>Pukul 14.00 WIB</b> Kas Daerah tutup; sisa UYHD disetor ke RKUD; SPM LS konstruksi diterima s.d. 31 Des.</div></div></div>'+
+'<div class="cols c2" style="margin-top:22px"><div class="card soft"><h3>Setelah tutup TA</h3>'+L(['Bendahara Pengeluaran melaporkan realisasi belanja secara fungsional ke PPKD/BUD <b>paling lambat 7 Januari 2027</b>.','Sisa UYHD wajib <b>nihil</b> di kas bendahara per 31 Des 2026 pukul 14.00 WIB.'])+'</div>'+
+'<div class="card soft"><h3>Implikasi bagi paket konstruksi</h3>'+L(['Capaian yang dapat dibayar TA 2026 dibatasi pada <b>pemeriksaan tanggal 28 Des</b>.','Pekerjaan yang selesai setelah 28 Des berisiko tidak terbayar pada TA 2026.'])+'</div></div></div>');
+
+/* 5 */
+add('se-1e','SE Sekda — ketentuan angka 1 huruf e',
+H('Dasar dan pedoman','Ketentuan pembayaran pekerjaan konstruksi dan hal yang belum terjawab')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Ringkasan SE angka 1 huruf e</div>'+
+'<div class="steps">'+
+'<div class="step"><div class="num">1</div><div><b>Dibayar sebesar capaian s.d. 28 Des 2026</b><small>dibuktikan BA pemeriksaan hasil pekerjaan tanggal 28 Des 2026.</small></div></div>'+
+'<div class="step"><div class="num">2</div><div><b>Selesai 100% di tahun berkenaan, belum terbayar</b><small>dibayar melalui perubahan Perkada Penjabaran APBD 2027 dan diberitahukan ke pimpinan DPRD untuk ditampung dalam Perda Perubahan APBD 2027.</small></div></div>'+
+'<div class="step"><div class="num">3</div><div><b>Perpanjangan waktu melampaui TA 2026</b><small>dibayarkan melalui mekanisme yang sama (perubahan Perkada dan Perubahan APBD 2027).</small></div></div>'+
+'</div></div><div><div class="lbl">Yang belum diatur secara teknis (perlu penegasan)</div>'+
+L(['Perlakuan <b>kekurangan administrasi</b> setelah 28 Des tanpa perpanjangan kontrak.','Pembeda <b>perpanjangan waktu</b> dan <b>pemberian kesempatan</b> penyelesaian pekerjaan.','<b>Denda</b> keterlambatan dan batas waktu kesempatan.','Status <b>hasil uji laboratorium</b> yang belum terbit saat pemeriksaan 28 Des.','<b>Pencatatan kewajiban</b> dan prestasi yang belum terbayar sampai akhir TA.','Pembayaran pekerjaan yang <b>selesai 29–31 Des</b> (setelah BA pemeriksaan 28 Des).'])+
+'<div class="hl" style="margin-top:12px">Pembacaan kami: pekerjaan selesai setelah BA pemeriksaan 28 Des tidak terbayar pada TA 2026 dan masuk mekanisme angka 1 huruf e butir 2/3. <b>Mohon dikonfirmasi BKD.</b></div></div></div></div>');
+
+/* 6 */
+add('dasar','Dasar hukum yang menjadi pertimbangan',
+H('Dasar dan pedoman','Rujukan regulasi untuk pertimbangan pembahasan')+
+'<div class="bd"><table class="t"><tr><th style="width:27%">Regulasi</th><th>Pokok yang relevan bagi pembahasan</th><th style="width:21%">Terkait masalah</th></tr>'+
+'<tr><td>Perpres 16/2018 jo. Perpres 12/2021 jo. Perpres 46/2025 (PBJ Pemerintah)</td><td>Perpanjangan waktu (Pasal 55) dan pemberian kesempatan kepada penyedia menyelesaikan pekerjaan (Pasal 56). Pemberian kesempatan dimuat dalam <b>adendum</b>: waktu penyelesaian, sanksi denda, dan perpanjangan jaminan pelaksanaan; dapat melampaui TA.</td><td>2, 4, tambahan 5</td></tr>'+
+'<tr><td>Permendagri 77/2020 (Lampiran: belanja melampaui TA)</td><td>Penyebab: (1) keterlambatan pembayaran pekerjaan 100%; (2) perpanjangan waktu; (3) keadaan di luar kendali/force majeure; (4) kewajiban lain. <b>Wajib reviu APIP</b>; hasilnya menjadi dasar perubahan Perkada Penjabaran APBD; tata cara diatur dengan Perkada.</td><td>4, 5, penganggaran 2027</td></tr>'+
+'<tr><td>SE Sekda Karanganyar 900/488 (3 Nov 2026)</td><td>Tanggal batas SPM, capaian s.d. 28 Des, serta mekanisme perubahan Perkada dan Perubahan APBD 2027.</td><td>Semua</td></tr>'+
+'<tr><td>Dokumen kontrak (SSUK/SSKK) dan ketentuan mutu</td><td>Definisi penyelesaian pekerjaan, serah terima (PHO/FHO), denda, jaminan, dan persyaratan pengujian mutu.</td><td>1, 3, tambahan</td></tr></table>'+
+'<p class="note">Ringkasan ini disusun dari sumber publik (lihat slide Sumber). Angka dan pasal tertentu (mis. batas hari kesempatan, besaran denda) mohon <b>diverifikasi dengan teks terbaru dan dokumen kontrak</b> sebelum dijadikan dasar keputusan.</p></div>');
+
+/* 7 */
+add('klasifikasi','Peta enam klasifikasi paket',
+H('Identifikasi permasalahan','Enam klasifikasi kondisi paket konstruksi')+
+'<div class="bd"><div class="cols c3">'+
+KLAS.map(function(k,i){var sub=['Siap diproses pembayaran.','Masalah 1 — pemisahan fisik dan administrasi.','Masalah 3 — mutu belum terkonfirmasi.','Masalah 2 — perpanjangan atau kesempatan.','Masalah 4 — kontrak dan penganggaran 2027.','Masalah tambahan 5 — penyelesaian kontrak.'][i];return '<div class="card" style="display:flex;gap:14px;align-items:flex-start;min-height:170px"><div class="num k'+(i+1)+'">'+(i+1)+'</div><div><h3>'+k+'</h3><div style="font-size:17px;color:var(--muted)">'+sub+'</div></div></div>';}).join('')+
+'</div><p class="note" style="margin-top:16px">Klasifikasi dipakai sebagai kerangka inventarisasi seluruh paket (lihat slide Inventarisasi paket) dan sebagai dasar alur keputusan PPK.</p></div>');
+
+/* 8 */
+add('m1a','Masalah 1 — kondisi',
+H('Masalah 1','Fisik selesai 100% pada 28 Des, administrasi belum lengkap')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Kondisi</div>'+
+'<p style="margin-bottom:10px">Pekerjaan fisik selesai 100% sampai akhir kontrak, tetapi dokumen administrasi teknis dan keuangan belum seluruhnya tersedia:</p>'+
+L(['Laporan akhir pelaksanaan pekerjaan','Dokumentasi pekerjaan','As-built drawing','Berita acara pengukuran dan pemeriksaan pekerjaan','Laporan pengujian dan pengendalian mutu','Dokumen pendukung pengajuan pembayaran'])+
+'<div class="hl" style="margin-top:14px">Pandangan DPUPR: perlu pemisahan jelas antara <b>penyelesaian fisik</b> dan <b>penyelesaian administrasi pertanggungjawaban kontrak</b>.</div></div>'+
+'<div><div class="lbl">Hal yang kami mohon arahan</div>'+Q([
+'Apakah pekerjaan selesai fisik namun kurang administrasi dapat diselesaikan administrasinya <b>tanpa perpanjangan waktu</b>?',
+'Apa <b>batasan dokumen wajib</b> sebelum pembayaran 100% dapat dilakukan?',
+'Bagaimana perlakuan bila pekerjaan selesai tetapi <b>pemeriksaan dan serah terima belum dilaksanakan</b>?'])+'</div></div></div>');
+
+/* 9 */
+add('m1b','Masalah 1 — usulan pemilahan dokumen',
+H('Masalah 1','Usulan pemilahan dokumen: wajib sebelum bayar atau dapat menyusul')+
+'<div class="bd"><div class="cols c2">'+
+'<div class="card" style="border-top:6px solid var(--red)"><h3>Wajib ada sebelum pembayaran (usulan)</h3>'+L(['BA pemeriksaan dan pengukuran bersama atas volume terpasang tanggal 28 Des.','Dokumentasi progres 0%–100% sebagai bukti capaian.','Hasil pengujian mutu yang sudah terbit untuk bagian yang ditagihkan.','Dokumen penagihan dan jaminan sesuai kontrak.'])+'</div>'+
+'<div class="card" style="border-top:6px solid var(--teal)"><h3>Dapat dilengkapi pada administrasi akhir kontrak (usulan)</h3>'+L(['As-built drawing final.','Laporan akhir pelaksanaan pekerjaan.','Dokumen penunjang non-pembayaran lainnya.','Batas waktu penyampaian ditetapkan tegas (mis. sebelum PHO).'])+'</div></div>'+
+'<div class="hl" style="margin-top:20px">Pemilahan ini <b>usulan DPUPR</b>. Kami mohon Inspektorat dan BKD menegaskan dokumen mana yang benar-benar menjadi syarat bayar, agar semua PPK memakai ukuran yang sama.</div></div>');
+
+/* 10 */
+add('m2a','Masalah 2 — kondisi',
+H('Masalah 2','Belum selesai 28 Des, diperkirakan selesai sebelum 31 Des')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Kondisi</div>'+
+L(['Sampai 28 Des capaian belum 100%.','Evaluasi lapangan dan sisa volume menunjukkan <b>masih memungkinkan selesai sebelum 31 Des</b>.','Perpanjangan waktu harus berdasar evaluasi PPK, permohonan penyedia, justifikasi teknis, dan alasan keterlambatan yang dapat dipertanggungjawabkan.','Perlakuan keterlambatan perlu seragam, termasuk bila <b>tanggung jawab penyedia</b>.'])+
+'<div class="hl" style="margin-top:12px">Jendela hanya <b>±3 hari</b> (29–31 Des), sedangkan BA pemeriksaan yang menjadi dasar capaian bertanggal 28 Des.</div></div>'+
+'<div><div class="lbl">Hal yang kami mohon arahan</div>'+Q([
+'Apakah perpanjangan 28 s.d. 31 Des dapat dilakukan sesuai kontrak dan peraturan?',
+'Bagaimana membedakan <b>perpanjangan waktu</b> dengan <b>pemberian kesempatan</b> penyelesaian?',
+'Bagaimana <b>denda keterlambatan</b> bila selesai dalam periode tersebut?',
+'Bagaimana <b>pemeriksaan dan pembayaran</b> atas pekerjaan yang baru selesai setelah 28 Des?'])+'</div></div></div>');
+
+/* 11 */
+add('m2b','Masalah 2 — perpanjangan waktu vs kesempatan',
+H('Masalah 2','Pembeda perpanjangan waktu dan pemberian kesempatan (pemahaman DPUPR)')+
+'<div class="bd"><table class="t"><tr><th style="width:22%">Aspek</th><th>Perpanjangan waktu</th><th>Pemberian kesempatan penyelesaian</th></tr>'+
+'<tr><td>Pemicu</td><td>Hal di luar kendali penyedia (mis. perubahan lingkup, hambatan dari pihak pemerintah, keadaan memaksa) dan terbukti.</td><td>Penyedia terlambat karena kemampuan/kesalahannya sendiri, tetapi PPK menilai masih mampu menyelesaikan.</td></tr>'+
+'<tr><td>Dasar keputusan</td><td>Evaluasi PPK, permohonan penyedia, bukti hambatan.</td><td>Evaluasi PPK atas kemampuan penyedia dan <b>surat pernyataan kesanggupan</b>.</td></tr>'+
+'<tr><td>Denda</td><td>Pada umumnya tidak dikenakan untuk periode yang disebabkan faktor bukan kesalahan penyedia.</td><td>Dikenakan sesuai ketentuan kontrak; dimuat dalam adendum.</td></tr>'+
+'<tr><td>Instrumen</td><td>Adendum kontrak dan perpanjangan jaminan pelaksanaan.</td><td>Adendum: waktu penyelesaian, denda, perpanjangan jaminan pelaksanaan.</td></tr>'+
+'<tr><td>Pembayaran lintas tahun</td><td colspan="2">Prestasi yang belum terbayar pada TA 2026 mengikuti mekanisme SE Sekda angka 1 huruf e dan Permendagri 77/2020 (reviu APIP, perubahan Perkada, Perubahan APBD).</td></tr></table>'+
+'<p class="note">Tabel adalah pemahaman awal kami, bukan putusan. Mohon dikoreksi bila ada penafsiran berbeda, khususnya tentang <b>denda</b> dan <b>batas hari</b> kesempatan.</p></div>');
+
+/* 12 */
+add('m3a','Masalah 3 — kondisi',
+H('Masalah 3','Fisik selesai 100% pada 28 Des, hasil laboratorium belum keluar')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Kondisi (contoh AC-WC / AC-BC)</div>'+
+L(['Pengaspalan selesai fisik pada 28 Des 2026.','Pengambilan sampel dan pengujian <b>sudah dilaksanakan</b>.','Laporan hasil uji resmi dari laboratorium <b>belum diterbitkan</b>.','Mutu belum terkonfirmasi, walau seluruh tahapan pelaksanaan dan pengujian telah dijalankan.'])+
+'<div class="lbl" style="margin-top:16px">Dua kepentingan yang dijaga</div>'+
+'<div class="cols c2" style="gap:12px"><div class="card soft"><b>Penyedia</b><div style="font-size:17px;margin-top:4px">Telah melaksanakan pekerjaan dan pengujian sesuai tahapan kontrak.</div></div><div class="card soft"><b>Pemerintah daerah</b><div style="font-size:17px;margin-top:4px">Pembayaran harus berdasar pekerjaan yang memenuhi mutu dan spesifikasi.</div></div></div></div>'+
+'<div><div class="lbl">Hal yang kami mohon arahan</div>'+Q([
+'Apakah pembayaran 100% dapat dilakukan bila hasil lab resmi belum keluar?',
+'Apakah dibayar <b>prestasi yang sudah dapat diverifikasi</b>, sedang sisanya ditunda?',
+'Apakah keterlambatan hasil lab dapat menjadi alasan <b>perpanjangan waktu dan denda</b>?',
+'Bagaimana pertanggungjawaban bila hasil lab <b>setelah pembayaran</b> ternyata tidak memenuhi spesifikasi?'])+'</div></div></div>');
+
+/* 13 */
+add('m3b','Masalah 3 — opsi penanganan',
+H('Masalah 3','Opsi penanganan pembayaran bila hasil lab belum terbit (untuk dikaji)')+
+'<div class="bd"><table class="t"><tr><th style="width:21%">Opsi</th><th>Uraian</th><th style="width:26%">Risiko / catatan</th></tr>'+
+'<tr><td>A. Tunggu hasil lab, bayar 100% setelahnya</td><td>Pembayaran tidak diproses sebelum hasil lab terbit dan memenuhi spesifikasi.</td><td>Bila terbit setelah batas SPM, tidak terbayar TA 2026; masuk mekanisme 2027.</td></tr>'+
+'<tr><td>B. Bayar prestasi yang terverifikasi s.d. 28 Des</td><td>Bagian yang mutunya telah terkonfirmasi dibayar; sisa ditunda sampai hasil lab memenuhi, lalu dibayar via mekanisme TA 2027.</td><td>Perlu kejelasan cara menetapkan bagian yang “terverifikasi” dan pencatatan sisa kewajiban.</td></tr>'+
+'<tr><td>C. Bayar 100% dengan syarat tertentu</td><td>Pembayaran dengan penahanan/jaminan dan ketentuan tindak lanjut bila hasil tidak memenuhi (dasar kontrak diperlukan).</td><td>Risiko pembayaran atas mutu belum terkonfirmasi; <b>perlu pertimbangan Inspektorat</b>.</td></tr></table>'+
+'<div class="hl" style="margin-top:16px">Pandangan DPUPR: keterlambatan <b>penerbitan hasil lab</b> perlu dibedakan dari keterlambatan <b>penyelesaian fisik</b> oleh penyedia, dan tidak otomatis menjadi dasar denda.</div></div>');
+
+/* 14 */
+add('m4a','Masalah 4 — kondisi',
+H('Masalah 4','Pekerjaan konstruksi yang penyelesaiannya melampaui TA 2026')+
+'<div class="bd"><div class="cols c2"><div>'+
+'<div class="lbl">Kondisi</div>'+
+L(['Sampai 31 Des 2026 paket <b>belum dapat 100%</b>.','Penyebab beragam: kemampuan penyedia, kondisi lapangan, cuaca, ketersediaan material, dan faktor lain.','SE Sekda sudah mengatur penganggaran lintas tahun, tetapi <b>pelaksanaan teknisnya</b> belum jelas.','Langkah PPK harus sesuai <b>ketentuan kontrak dan pengelolaan keuangan daerah</b>, bukan teknis semata.'])+
+'<div class="hl" style="margin-top:14px">Harapan: pedoman yang sama bagi seluruh PPK, <b>tidak</b> berdasarkan penafsiran masing-masing.</div></div>'+
+'<div><div class="lbl">Hal yang kami mohon arahan</div>'+Q([
+'Mekanisme PPK untuk pekerjaan yang <b>belum selesai</b> sampai 31 Des?',
+'Kapan <b>perpanjangan waktu</b> dan kapan <b>pemberian kesempatan</b>?',
+'Pengenaan <b>denda</b> dan batas waktu kesempatan?',
+'Pencatatan prestasi yang telah dilaksanakan s.d. akhir TA?',
+'Penganggaran dan pembayaran pada <b>TA 2027</b>?',
+'Perlakuan pekerjaan yang <b>tidak mungkin selesai</b> meski sudah diberi kesempatan?'])+'</div></div></div>');
+
+/* 15 */
+add('m4b','Masalah 4 — alur yang kami pahami',
+H('Masalah 4','Alur penanganan pekerjaan lintas tahun (mohon dikoreksi)')+
+'<div class="bd"><div class="steps">'+
+[['Evaluasi PPK','Sisa volume, mutu, penyebab, kemampuan penyedia; surat pernyataan kesanggupan penyedia.','PPK / Penyedia'],
+['Adendum kontrak','Waktu penyelesaian, sanksi denda, perpanjangan jaminan pelaksanaan — <b>ditandatangani sebelum kontrak berakhir</b>.','PPK'],
+['Pencatatan prestasi','BA pemeriksaan 28 Des; bayar capaian s.d. 28 Des; catat sisa kewajiban.','PPK / PPTK / Pengawas'],
+['Pelaporan dan reviu APIP','Kepala SKPD melapor; <b>reviu APIP</b> menjadi dasar penganggaran; TAPD menelaah.','Kadis / Inspektorat / TAPD'],
+['Perubahan Perkada dan Perubahan APBD 2027','Perubahan Perkada Penjabaran APBD 2027, pemberitahuan ke pimpinan DPRD, ditampung dalam Perda Perubahan APBD.','BKD / Bupati'],
+['Pengesahan DPA/DPPA dan SPD, pembayaran','Prestasi sisa dibayar setelah PHO/BAST, jaminan pemeliharaan, dan rekomendasi reviu.','Kadis / BKD']].map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div style="flex:1"><b>'+s[0]+'</b><small>'+s[1]+'</small></div><div style="font-size:14px;color:var(--teal);font-weight:700;min-width:150px;text-align:right">'+s[2]+'</div></div>';}).join('')+
+'</div></div>');
+
+/* 16 */
+add('t1','Permasalahan tambahan (1)',
+H('Permasalahan tambahan','Mutu, volume, serah terima, dan hambatan di luar kendali')+
+'<div class="bd"><div class="cols c2">'+
+[['1. Hasil uji tidak memenuhi spesifikasi','Tindak lanjut: perbaikan, pembongkaran, penggantian, atau tindakan lain sesuai kontrak.','Mohon arahan: siapa memutus dan batas waktu perbaikan bila melewati akhir TA.'],
+['2. Selisih volume (pengajuan penyedia vs pemeriksaan)','Pembayaran harus berdasar <b>pengukuran bersama</b> atas volume terpasang yang memenuhi teknis.','Mohon arahan: perlakuan selisih dan penyelesaian perbedaan.'],
+['3. Selesai fisik, PHO belum dilaksanakan','Perlu penegasan tahapan pemeriksaan, penetapan tanggal penyelesaian, BA, dan awal masa pemeliharaan.','Mohon arahan: apakah PHO dapat lintas tahun dan dampaknya pada pembayaran.'],
+['4. Keterlambatan di luar kendali penyedia','Cuaca ekstrem, gangguan utilitas, akses, kondisi lapangan berbeda — dinilai berdasarkan <b>bukti dan kontrak</b>.','Mohon arahan: standar bukti dan penetapan keadaan kahar bila diperlukan.']].map(function(c){return '<div class="card"><h3>'+c[0]+'</h3><div style="font-size:18px">'+c[1]+'</div><div class="note" style="font-size:16px">'+c[2]+'</div></div>';}).join('')+
+'</div></div>');
+
+/* 17 */
+add('t2','Permasalahan tambahan (2)',
+H('Permasalahan tambahan','Kemampuan penyedia, jaminan, dan pengakuan material')+
+'<div class="bd"><div class="cols c3">'+
+[['5. Penyedia tidak mampu menyelesaikan','Sisa pekerjaan besar dan menurut evaluasi PPK tidak mungkin diselesaikan: kesempatan atau <b>pemutusan kontrak</b> sesuai ketentuan.','Mohon arahan: kriteria dan waktu pengambilan keputusan.'],
+['6. Uang muka, termin, retensi, jaminan pemeliharaan','Seluruh kewajiban keuangan dan jaminan dapat dipertanggungjawabkan, termasuk bila lintas tahun.','Mohon arahan: perlakuan jaminan dan pencatatan sisa uang muka.'],
+['7. Material di lokasi belum terpasang','Apakah dapat diperhitungkan sebagai prestasi sesuai kontrak, agar tidak keliru mengakui capaian.','Mohon arahan: syarat pengakuan (bila ada) pada kontrak harga satuan atau lumsum.']].map(function(c){return '<div class="card"><h3>'+c[0]+'</h3><div style="font-size:18px">'+c[1]+'</div><div class="note" style="font-size:16px">'+c[2]+'</div></div>';}).join('')+
+'</div><div class="hl" style="margin-top:20px">Untuk seluruh permasalahan tambahan, DPUPR mengusulkan <b>keputusan tertulis PPK</b> yang didukung hasil evaluasi, bukti pemeriksaan, dan pertimbangan reviu bila diperlukan.</div></div>');
+
+/* 18 */
+add('alur','Alur keputusan PPK per klasifikasi',
+H('Alur penanganan','Tindakan PPK menurut klasifikasi paket (usulan)')+
+'<div class="bd" style="padding-top:12px"><table class="t" style="font-size:15px"><tr><th style="width:22%">Klasifikasi</th><th>Tindakan PPK</th><th style="width:25%">Dokumen kunci</th><th style="width:15%">Perlu arahan</th></tr>'+
+'<tr><td>1. Selesai, administrasi lengkap</td><td>Proses pembayaran sesuai capaian dan batas SPM.</td><td>BA pemeriksaan 28 Des, berkas bayar</td><td>—</td></tr>'+
+'<tr><td>2. Selesai, administrasi belum lengkap</td><td>Lengkapi dokumen wajib; dokumen penunjang menyusul dengan batas waktu.</td><td>Daftar dokumen wajib/menyusul</td><td>Masalah 1</td></tr>'+
+'<tr><td>3. Hasil lab belum terbit</td><td>Pilih opsi A/B/C sesuai arahan; catat sisa kewajiban.</td><td>BA sampling, bukti permintaan uji</td><td>Masalah 3</td></tr>'+
+'<tr><td>4. Belum selesai 28 Des, ≤ 31 Des</td><td>Evaluasi; perpanjangan waktu atau kesempatan melalui adendum; bayar capaian s.d. 28 Des.</td><td>Adendum, kesanggupan, jaminan</td><td>Masalah 2</td></tr>'+
+'<tr><td>5. Melampaui TA 2026</td><td>Adendum lintas tahun; laporan ke Kadis; reviu APIP; masuk Perkada 2027.</td><td>Adendum, laporan, rekomendasi reviu</td><td>Masalah 4</td></tr>'+
+'<tr><td>6. Berpotensi tidak selesai</td><td>Evaluasi kemampuan; kesempatan terbatas atau pemutusan kontrak sesuai ketentuan.</td><td>Evaluasi, teguran, notulen</td><td>Tambahan 5</td></tr></table></div>');
+
+/* 19 */
+add('peran','Peran para pihak dan rujukan penganggaran',
+H('Rujukan regulasi','Peran para pihak dalam penganggaran belanja lintas tahun')+
+'<div class="bd"><div class="cols c3">'+
+'<div class="card" style="border-top:6px solid var(--navy)"><h3>PPK / DPUPR</h3>'+L(['Evaluasi dan keputusan tertulis.','Adendum dan jaminan.','Pencatatan prestasi dan kewajiban.','Laporan Kepala SKPD.'])+'</div>'+
+'<div class="card" style="border-top:6px solid var(--amber)"><h3>Inspektorat (APIP)</h3>'+L(['<b>Reviu</b> sebagai dasar penganggaran.','Pertimbangan keadaan kahar bila ada.','Arahan akuntabilitas dan bukti.'])+'</div>'+
+'<div class="card" style="border-top:6px solid var(--teal)"><h3>BKD / TAPD</h3>'+L(['Perubahan Perkada Penjabaran APBD 2027.','Pemberitahuan ke pimpinan DPRD.','Pengesahan DPA/DPPA dan SPD.','Tata cara pembayaran dan pencatatan.'])+'</div></div>'+
+'<div class="hl" style="margin-top:18px">Permendagri 77/2020 menyerahkan tata cara teknis belanja melampaui TA kepada <b>Perkada</b>. Pertanyaan bagi BKD: apakah sudah ada Perkada/Perbup tata cara yang berlaku di Kabupaten Karanganyar, atau cukup SE Sekda 900/488 sebagai pedoman?</div></div>');
+
+/* 20 */
+add('langkah','Usulan langkah penanganan',
+H('Usulan','Enam langkah yang diusulkan untuk disepakati bersama')+
+'<div class="bd"><div class="cols c2"><div class="steps">'+
+[['Inventarisasi seluruh paket','Klasifikasi enam kondisi berdasarkan fakta aktual.','Bidang Bina Marga / PPK'],
+['Evaluasi masing-masing PPK','Sisa volume, mutu, penyebab, kemampuan penyedia, kelengkapan dokumen; laporan tertulis.','PPK'],
+['Penguatan pengawasan dan verifikasi','Capaian didukung pemeriksaan, pengukuran, dokumentasi, hasil uji.','PPK, PPTK, pengawas, tim teknis']].map(function(s,i){return '<div class="step"><div class="num">'+(i+1)+'</div><div><b>'+s[0]+'</b><small>'+s[1]+'</small><div style="font-size:14px;color:var(--teal);font-weight:700">'+s[2]+'</div></div></div>';}).join('')+
+'</div><div class="steps">'+
+[['Penyamaan mekanisme pembayaran','Penjelasan teknis BKD: capaian s.d. 28 Des; 100% belum terbayar; selesai setelah 28 Des; melampaui TA.','BKD'],
+['Penegasan penganggaran TA 2027','Perubahan Perkada, pemberitahuan DPRD, Perubahan APBD.','BKD / TAPD'],
+['Penyempurnaan SE Kepala Dinas','Rancangan SE tentang Pengendalian Penyelesaian Pekerjaan Konstruksi dan Pemenuhan Administrasi Kontrak TA 2026; masukan Inspektorat dan BKD.','Kepala Dinas']].map(function(s,i){return '<div class="step"><div class="num">'+(i+4)+'</div><div><b>'+s[0]+'</b><small>'+s[1]+'</small><div style="font-size:14px;color:var(--teal);font-weight:700">'+s[2]+'</div></div></div>';}).join('')+
+'</div></div></div>');
+
+/* 21 inventory */
+add('inv','Inventarisasi paket',
+H('Usulan · Langkah 1','Tabel inventarisasi paket konstruksi (diisi bersama)')+
+'<div class="bd" style="padding-top:10px"><div id="invsum" class="chips"></div><div style="max-height:395px;overflow:auto;border:1px solid var(--line)"><table class="inv"><thead><tr><th>No</th><th style="width:25%">Nama paket</th><th style="width:12%">PPK</th><th style="width:14%">Penyedia</th><th style="width:11%">Nilai kontrak</th><th style="width:7%">Fisik %</th><th style="width:21%">Klasifikasi</th><th>Keterangan</th><th></th></tr></thead><tbody id="invb"></tbody></table></div>'+
+'<div style="margin-top:10px;display:flex;gap:8px"><button class="btn" id="invAdd">+ Tambah baris</button><span class="note" style="margin:0;align-self:center;font-size:14px">Tersimpan otomatis di peramban ini dan ikut dalam notulen.</span></div></div>',
+function(){
+ function ensure(){while(DB.inv.length<8)DB.inv.push({p:'',k:'',v:'',n:'',f:'',c:'',t:''});}
+ ensure();
+ function sum(){var el=document.getElementById('invsum');if(!el)return;var c=[0,0,0,0,0,0],tot=0;DB.inv.forEach(function(r){if(r.p){tot++;if(r.c)c[+r.c-1]++;}});
+  el.innerHTML='<div class="chip"><b style="background:var(--navy)">Σ</b>'+tot+' paket</div>'+c.map(function(n,i){return '<div class="chip" title="'+esc(KLAS[i])+'"><b class="k'+(i+1)+'">'+(i+1)+'</b>'+n+'</div>';}).join('');}
+ function draw(){var b=document.getElementById('invb');if(!b)return;
+  /* rebuild with explicit column order */
+  b.innerHTML=DB.inv.map(function(r,i){
+   function inp(f){return '<td><input data-i="'+i+'" data-f="'+f+'" value="'+esc(r[f])+'"></td>';}
+   var sel='<td><select data-i="'+i+'" data-f="c"><option value="">—</option>'+KLAS.map(function(k,j){return '<option value="'+(j+1)+'"'+(String(r.c)===String(j+1)?' selected':'')+'>'+(j+1)+'. '+esc(k)+'</option>';}).join('')+'</select></td>';
+   return '<tr><td class="n">'+(i+1)+'</td>'+inp('p')+inp('k')+inp('v')+inp('t')+inp('f')+sel+inp('n')+'<td><button data-del="'+i+'" title="Hapus baris">×</button></td></tr>';}).join('');
+  sum();}
+ draw();
+ var st=document.getElementById('stage');
+ st.oninput=function(e){var t=e.target;if(t.dataset&&t.dataset.f!==undefined&&t.dataset.i!==undefined){DB.inv[+t.dataset.i][t.dataset.f]=t.value;save();sum();}};
+ st.onchange=function(e){var t=e.target;if(t.dataset&&t.dataset.f==='c'){DB.inv[+t.dataset.i].c=t.value;save();sum();}};
+ st.onclick=function(e){var t=e.target;if(t.id==='invAdd'){DB.inv.push({p:'',k:'',v:'',n:'',f:'',c:'',t:''});save();draw();var b=document.getElementById('invb');b.parentNode.parentNode.scrollTop=1e5;}
+  else if(t.dataset&&t.dataset.del!==undefined){DB.inv.splice(+t.dataset.del,1);ensure();save();draw();}};
+});
+
+/* 22 keputusan */
+add('keputusan','Butir keputusan rapat',
+H('Harapan','Delapan butir yang diharapkan menjadi keputusan rapat')+
+'<div class="bd" style="padding-top:12px" id="decb"></div>',
+function(){
+ var b=document.getElementById('decb');
+ function draw(){b.innerHTML=KEP.map(function(k,i){var d=DB.dec[i]||'';var n=DB.notes.filter(function(x){return x.dec===i;}).length;
+  return '<div class="dec st-'+(d||'ar')+'" style="'+(d?'':'border-left:6px solid var(--line)')+'"><div class="num" style="width:34px;height:34px;font-size:16px">'+(i+1)+'</div><div style="font-size:17px;line-height:1.28">'+esc(k)+'</div><select data-dec="'+i+'">'+DECST.map(function(s){return '<option value="'+s[0]+'"'+(d===s[0]?' selected':'')+'>'+s[1]+'</option>';}).join('')+'</select><div class="b">'+(n?n+' catatan':'')+'</div></div>';}).join('');}
+ draw();
+ document.getElementById('stage').onchange=function(e){var t=e.target;if(t.dataset&&t.dataset.dec!==undefined){DB.dec[+t.dataset.dec]=t.value;save();draw();}};
+});
+
+/* 23 penutup */
+add('penutup','Penutup',
+H('Penutup','Komitmen dan harapan DPUPR')+
+'<div class="bd"><div class="cols c2"><div>'+
+L(['Seluruh pekerjaan konstruksi TA 2026 diselesaikan sebaik-baiknya: <b>fisik, mutu, administrasi kontrak, dan pertanggungjawaban keuangan</b>.','Kami tidak ingin mengejar penyelesaian administrasi akhir tahun dengan <b>mengabaikan kualitas pekerjaan</b>.','Kami juga tidak ingin pekerjaan yang telah dilaksanakan dan memenuhi ketentuan justru bermasalah akibat <b>ketiadaan kesamaan pemahaman</b>.'])+
+'</div><div class="card soft"><h3>Harapan</h3>'+L(['Arahan dan pertimbangan Inspektorat Daerah dan BKD.','Kesamaan persepsi dan langkah bagi seluruh PPK di lingkungan DPUPR.','Hasil koordinasi dituangkan dalam <b>kesepakatan/notulen rapat</b> sebagai dasar penyempurnaan SE Kepala Dinas dan pedoman pelaksanaan.'])+
+'<p style="margin-top:14px;font-size:18px;color:var(--navy);font-weight:700">Terima kasih atas perhatian, arahan, dan kerja sama Bapak.</p></div></div></div>');
+
+/* 24 rekap */
+add('rekap','Rekap arahan dan notulen',
+H('Hasil rapat','Rekap arahan Inspektur Daerah dan Kepala BKD')+
+'<div class="bd" style="padding-top:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="exCopy">Salin teks</button><button class="btn" id="exDoc">Unduh (.doc)</button><button class="btn g" id="exPrint">Cetak / PDF</button><button class="btn r" id="exReset">Hapus semua catatan</button><span id="exMsg" class="note" style="margin:0;align-self:center;font-size:14px"></span></div><div id="rkchips" class="chips"></div><div id="rk" style="max-height:392px;overflow:auto"></div></div>',
+function(){
+ var msg=document.getElementById('exMsg');
+ function say(t){msg.textContent=t;setTimeout(function(){msg.textContent='';},3500);}
+ function draw(){
+  var c={ar:0,ok:0,kj:0,tn:0,in:0};DB.notes.forEach(function(n){c[n.tipe]++;});
+  document.getElementById('rkchips').innerHTML=Object.keys(TIPE).map(function(k){return '<div class="chip"><b style="background:'+({ar:'#12263A',ok:'#2E7D4F',kj:'#B77A00',tn:'#B3362B','in':'#1F6F78'})[k]+'">'+c[k]+'</b>'+TIPE[k]+'</div>';}).join('');
+  var out='';S.forEach(function(s,i){var ns=DB.notes.filter(function(n){return n.slide===s.id;});if(!ns.length)return;out+='<div class="rs">Slide '+(i+1)+' · '+esc(s.title)+'</div>'+ns.map(function(n){return '<div class="rn st-'+n.tipe+'"><div class="m">'+esc(n.src)+' · '+TIPE[n.tipe]+' · '+esc(n.ts)+'</div>'+esc(n.txt).replace(/\n/g,'<br>')+(n.pj?'<div style="font-size:13px;color:var(--teal);margin-top:3px">Tindak lanjut: '+esc(n.pj)+'</div>':'')+'</div>';}).join('');});
+  document.getElementById('rk').innerHTML=out||'<p class="note">Belum ada catatan. Gunakan panel <b>Catatan</b> (tombol N) pada slide mana pun.</p>';}
+ draw();
+ document.getElementById('stage').onclick=function(e){var id=e.target.id;
+  if(id==='exCopy'){copyText(reportText());}
+  else if(id==='exDoc'){dl();}
+  else if(id==='exPrint'){doPrint();}
+  else if(id==='exReset'){var b=e.target;if(b.dataset.s){DB.notes=[];save();refreshCount();renderNotes();draw();}else{b.dataset.s=1;b.textContent='Klik lagi untuk menghapus';setTimeout(function(){b.dataset.s='';b.textContent='Hapus semua catatan';},3000);}}};
+ function copyText(t){try{navigator.clipboard.writeText(t).then(function(){say('Teks tersalin.');},fb);}catch(x){fb();}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');say('Teks tersalin.');}catch(x){say('Gagal menyalin.');}document.body.removeChild(a);}}
+ function dl(){try{var blob=new Blob(['\ufeff'+reportHTML(true)],{type:'application/msword'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Notulen_Arahan_Rapat_Akhir_TA_2026.doc';document.body.appendChild(a);a.click();document.body.removeChild(a);say('Berkas diunduh.');}catch(x){say('Unduhan diblokir; gunakan Salin teks.');}}
+});
+
+/* ---------- engine ---------- */
+var cur=0;
+var stage=document.getElementById('stage'),wrap=document.getElementById('stagewrap');
+function fit(){var s=Math.min(wrap.clientWidth/1280,wrap.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+function show(i){
+ cur=Math.max(0,Math.min(S.length-1,i));var s=S[cur];
+ stage.onclick=null;stage.oninput=null;stage.onchange=null;
+ var foot=cur===0?'':'<div class="ft"><span>DPUPR Kab. Karanganyar · Akhir TA 2026</span><span>'+(cur+1)+' / '+S.length+'</span></div>';
+ stage.innerHTML=s.html+foot;
+ if(s.after)s.after();
+ document.getElementById('pg').textContent=(cur+1)+' / '+S.length;
+ [].forEach.call(document.querySelectorAll('#nav i'),function(e,j){e.className=j===cur?'a':'';});
+ document.getElementById('nsl').textContent='Slide '+(cur+1)+' · '+s.title;
+ renderNotes();
+ try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+var nav=document.getElementById('nav');nav.innerHTML=S.map(function(s,i){return '<i title="'+esc(s.title)+'" data-g="'+i+'"></i>';}).join('');
+nav.onclick=function(e){if(e.target.dataset.g!==undefined)show(+e.target.dataset.g);};
+var toc=document.getElementById('toc');toc.innerHTML=S.map(function(s,i){return '<div data-g="'+i+'"><b>'+(i+1)+'</b>'+esc(s.title)+'</div>';}).join('');
+toc.onclick=function(e){var d=e.target.closest('div[data-g]');if(d){show(+d.dataset.g);toc.classList.remove('open');}};
+document.getElementById('bToc').onclick=function(){toc.classList.toggle('open');};
+var notes=document.getElementById('notes');
+function toggleNotes(){notes.classList.toggle('open');document.getElementById('bNotes').classList.toggle('on',notes.classList.contains('open'));setTimeout(fit,230);}
+document.getElementById('bNotes').onclick=toggleNotes;
+document.getElementById('bFull').onclick=function(){var d=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen();}catch(e){}};
+document.addEventListener('fullscreenchange',function(){setTimeout(fit,100);});
+window.addEventListener('resize',fit);
+function refreshCount(){document.getElementById('cnt').textContent=DB.notes.length;}
+function renderNotes(){
+ var s=S[cur];var ns=DB.notes.filter(function(n){return n.slide===s.id;});
+ var el=document.getElementById('nl');
+ el.innerHTML=ns.length?ns.map(function(n){return '<div class="ni st-'+n.tipe+'"><div class="m"><span>'+esc(n.src)+' · <b>'+TIPE[n.tipe]+'</b> · '+esc(n.ts)+'</span><button data-rm="'+n.id+'">hapus</button></div>'+esc(n.txt).replace(/\n/g,'<br>')+(n.pj?'<div class="pj">Tindak lanjut: '+esc(n.pj)+'</div>':'')+'</div>';}).join(''):'<p style="font-size:13px;color:var(--muted)">Belum ada catatan pada slide ini.</p>';
+ refreshCount();}
+document.getElementById('nl').onclick=function(e){var id=e.target.dataset&&e.target.dataset.rm;if(id){DB.notes=DB.notes.filter(function(n){return String(n.id)!==id;});save();renderNotes();if(S[cur].id==='rekap'||S[cur].id==='keputusan')show(cur);}};
+document.getElementById('nAdd').onclick=function(){
+ var t=document.getElementById('nTxt').value.trim();if(!t)return;
+ var d=new Date();var ts=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+ var n={id:Date.now()+Math.floor(Math.random()*1000),slide:S[cur].id,src:document.getElementById('nSrc').value,tipe:document.getElementById('nTipe').value,txt:t,pj:document.getElementById('nPj').value.trim(),ts:ts};
+ var m=S[cur].id==='keputusan'?null:null;DB.notes.push(n);save();
+ document.getElementById('nTxt').value='';document.getElementById('nPj').value='';renderNotes();};
+document.addEventListener('keydown',function(e){
+ var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+ var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1);}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='n'||k==='N')toggleNotes();
+ else if(k==='f'||k==='F')document.getElementById('bFull').click();
+ else if(k==='g'||k==='G')toc.classList.toggle('open');
+ else if(k==='Escape')toc.classList.remove('open');});
+
+/* ---------- report ---------- */
+function reportText(){
+ var o='NOTULEN ARAHAN RAPAT KOORDINASI — PENYELESAIAN KEGIATAN KONSTRUKSI AKHIR TA 2026\nDPUPR Kabupaten Karanganyar\n\n';
+ o+='A. ARAHAN DAN PERTIMBANGAN\n';var any=false;
+ S.forEach(function(s,i){var ns=DB.notes.filter(function(n){return n.slide===s.id;});if(!ns.length)return;any=true;o+='\nSlide '+(i+1)+' — '+s.title+'\n';ns.forEach(function(n,j){o+='  '+(j+1)+'. ['+n.src+' | '+TIPE[n.tipe]+'] '+n.txt+(n.pj?' (Tindak lanjut: '+n.pj+')':'')+'\n';});});
+ if(!any)o+='(belum ada catatan)\n';
+ o+='\nB. STATUS BUTIR KEPUTUSAN\n';KEP.forEach(function(k,i){var d=DB.dec[i]||'';var lab=DECST.filter(function(x){return x[0]===d;})[0][1];o+=(i+1)+'. '+k+' — '+lab+'\n';});
+ o+='\nC. INVENTARISASI PAKET\n';var rows=DB.inv.filter(function(r){return r.p;});
+ if(!rows.length)o+='(belum diisi)\n';rows.forEach(function(r,i){o+=(i+1)+'. '+r.p+' | PPK: '+r.k+' | Penyedia: '+r.v+' | Nilai: '+r.t+' | Fisik: '+r.f+'% | '+(r.c?KLAS[+r.c-1]:'-')+(r.n?' | '+r.n:'')+'\n';});
+ return o;}
+function reportHTML(full){
+ var h='';if(full)h='<html><head><meta charset="utf-8"><title>Notulen Arahan</title></head><body>';
+ h+='<h2>Notulen Arahan Rapat Koordinasi — Penyelesaian Kegiatan Konstruksi Akhir TA 2026</h2><p>DPUPR Kabupaten Karanganyar</p><h3>A. Arahan dan pertimbangan</h3>';
+ var any=false;S.forEach(function(s,i){var ns=DB.notes.filter(function(n){return n.slide===s.id;});if(!ns.length)return;any=true;h+='<p><b>Slide '+(i+1)+' — '+esc(s.title)+'</b></p><ol>'+ns.map(function(n){return '<li>['+esc(n.src)+' | '+TIPE[n.tipe]+'] '+esc(n.txt)+(n.pj?' <i>(Tindak lanjut: '+esc(n.pj)+')</i>':'')+'</li>';}).join('')+'</ol>';});
+ if(!any)h+='<p><i>(belum ada catatan)</i></p>';
+ h+='<h3>B. Status butir keputusan</h3><table border="1" cellspacing="0" cellpadding="4"><tr><th>No</th><th>Butir</th><th>Status</th></tr>'+KEP.map(function(k,i){var d=DB.dec[i]||'';return '<tr><td>'+(i+1)+'</td><td>'+esc(k)+'</td><td>'+DECST.filter(function(x){return x[0]===d;})[0][1]+'</td></tr>';}).join('')+'</table>';
+ var rows=DB.inv.filter(function(r){return r.p;});
+ h+='<h3>C. Inventarisasi paket</h3>';
+ h+=rows.length?'<table border="1" cellspacing="0" cellpadding="4"><tr><th>No</th><th>Paket</th><th>PPK</th><th>Penyedia</th><th>Nilai</th><th>Fisik %</th><th>Klasifikasi</th><th>Ket.</th></tr>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.p)+'</td><td>'+esc(r.k)+'</td><td>'+esc(r.v)+'</td><td>'+esc(r.t)+'</td><td>'+esc(r.f)+'</td><td>'+(r.c?esc(KLAS[+r.c-1]):'-')+'</td><td>'+esc(r.n)+'</td></tr>';}).join('')+'</table>':'<p><i>(belum diisi)</i></p>';
+ if(full)h+='</body></html>';return h;}
+function doPrint(){document.getElementById('printdoc').innerHTML=reportHTML(false);try{window.print();}catch(e){}}
+
+var start=parseInt((location.hash||'').replace('#',''),10);
+fit();show(isNaN(start)?0:start-1);
+document.getElementById('bNotes').classList.remove('on');
+setTimeout(fit,50);
+})();
+</script>
+</body>
+</html>
